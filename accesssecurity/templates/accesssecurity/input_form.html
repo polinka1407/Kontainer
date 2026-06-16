@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ввод тестовых данных</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .example {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Ввод тестовых данных</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <label>Введите данные в формате JSON:</label>
+            <textarea name="test_data" rows="15" placeholder='[
+    {"service": "Google OAuth", "requests": 45, "token": 1, "ip": 0, "oauth": 0, "rate": 0, "reuse": 0},
+    {"service": "Payment Gateway", "requests": 150, "token": 0, "ip": 1, "oauth": 0, "rate": 1, "reuse": 0}
+]'></textarea>
+            
+            <button type="submit">🚀 Запустить анализ</button>
+        </form>
+        
+        <div class="example">
+            <strong>📋 Пример формата данных:</strong><br>
+            [
+                {"service": "Google OAuth", "requests": 45, "token": 1, "ip": 0, "oauth": 0, "rate": 0, "reuse": 0},
+                {"service": "Facebook Login", "requests": 120, "token": 1, "ip": 0, "oauth": 0, "rate": 0, "reuse": 0},
+                {"service": "Payment Gateway", "requests": 150, "token": 0, "ip": 1, "oauth": 0, "rate": 1, "reuse": 0},
+                {"service": "Cloud Storage API", "requests": 30, "token": 0, "ip": 0, "oauth": 0, "rate": 0, "reuse": 0},
+                {"service": "CRM System", "requests": 101, "token": 0, "ip": 0, "oauth": 0, "rate": 0, "reuse": 0}
+            ]
+        </div>
+        
+        <a href="/" class="btn-back">← Назад к случайной генерации</a>
+    </div>
+</body>
+</html>
